@@ -1,0 +1,7 @@
+target/
+dist/
+data/
+vst/build/
+vst/native/
+.tmp-release/
+__pycache__/

@@ -1,0 +1,13 @@
+DRIFT
+Copyright (c) 2026 AC3 Technologies. All rights reserved.
+
+DRIFT is a proprietary pad instrument for the Akai MPC family,
+created by AC3 Technologies. The 256-preset factory library, the
+sample pool (16 instruments rendered by AC3's own engine), the
+DSP and this software are the property of AC3 Technologies.
+
+No part of this package — samples, presets, artwork or code — may
+be redistributed, resold, sampled for redistribution, or used to
+train machine-learning models, except as expressly permitted by
+AC3 Technologies in writing. Use on your own MPC hardware for
+making music is, of course, the whole point. Enjoy it.

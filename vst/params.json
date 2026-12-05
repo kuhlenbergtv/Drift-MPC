@@ -1,0 +1,976 @@
+{
+ "name": "DRIFT",
+ "params": [
+  {
+   "key": "preset",
+   "name": "Preset",
+   "default": 0,
+   "options": [
+    "Obsidian Stack I",
+    "Obsidian Stack II",
+    "Obsidian Stack Slow Burn",
+    "Obsidian Stack Cathedral",
+    "Obsidian Stack Sub Heavy",
+    "Obsidian Stack Wide",
+    "Obsidian Stack Night Drive",
+    "Obsidian Stack Velvet",
+    "Obsidian Stack Driven",
+    "Obsidian Stack Frozen",
+    "Obsidian Stack Deep",
+    "Obsidian Stack Bloom",
+    "Obsidian Stack Dust",
+    "Obsidian Stack Expanse",
+    "Obsidian Stack Pulse",
+    "Obsidian Stack Grand",
+    "Velvet Analog I",
+    "Velvet Analog II",
+    "Velvet Analog Slow Burn",
+    "Velvet Analog Cathedral",
+    "Velvet Analog Sub Heavy",
+    "Velvet Analog Wide",
+    "Velvet Analog Night Drive",
+    "Velvet Analog Velvet",
+    "Velvet Analog Driven",
+    "Velvet Analog Frozen",
+    "Velvet Analog Deep",
+    "Velvet Analog Bloom",
+    "Velvet Analog Dust",
+    "Velvet Analog Expanse",
+    "Velvet Analog Pulse",
+    "Velvet Analog Grand",
+    "Venetian Strings I",
+    "Venetian Strings II",
+    "Venetian Strings Slow Burn",
+    "Venetian Strings Cathedral",
+    "Venetian Strings Sub Heavy",
+    "Venetian Strings Wide",
+    "Venetian Strings Night Drive",
+    "Venetian Strings Velvet",
+    "Venetian Strings Driven",
+    "Venetian Strings Frozen",
+    "Venetian Strings Deep",
+    "Venetian Strings Bloom",
+    "Venetian Strings Dust",
+    "Venetian Strings Expanse",
+    "Venetian Strings Pulse",
+    "Venetian Strings Grand",
+    "Chorus Strings I",
+    "Chorus Strings II",
+    "Chorus Strings Slow Burn",
+    "Chorus Strings Cathedral",
+    "Chorus Strings Sub Heavy",
+    "Chorus Strings Wide",
+    "Chorus Strings Night Drive",
+    "Chorus Strings Velvet",
+    "Chorus Strings Driven",
+    "Chorus Strings Frozen",
+    "Chorus Strings Deep",
+    "Chorus Strings Bloom",
+    "Chorus Strings Dust",
+    "Chorus Strings Expanse",
+    "Chorus Strings Pulse",
+    "Chorus Strings Grand",
+    "Granular Haze I",
+    "Granular Haze II",
+    "Granular Haze Slow Burn",
+    "Granular Haze Cathedral",
+    "Granular Haze Sub Heavy",
+    "Granular Haze Wide",
+    "Granular Haze Night Drive",
+    "Granular Haze Velvet",
+    "Granular Haze Driven",
+    "Granular Haze Frozen",
+    "Granular Haze Deep",
+    "Granular Haze Bloom",
+    "Granular Haze Dust",
+    "Granular Haze Expanse",
+    "Granular Haze Pulse",
+    "Granular Haze Grand",
+    "Pulsar Drift I",
+    "Pulsar Drift II",
+    "Pulsar Drift Slow Burn",
+    "Pulsar Drift Cathedral",
+    "Pulsar Drift Sub Heavy",
+    "Pulsar Drift Wide",
+    "Pulsar Drift Night Drive",
+    "Pulsar Drift Velvet",
+    "Pulsar Drift Driven",
+    "Pulsar Drift Frozen",
+    "Pulsar Drift Deep",
+    "Pulsar Drift Bloom",
+    "Pulsar Drift Dust",
+    "Pulsar Drift Expanse",
+    "Pulsar Drift Pulse",
+    "Pulsar Drift Grand",
+    "Formant Choir I",
+    "Formant Choir II",
+    "Formant Choir Slow Burn",
+    "Formant Choir Cathedral",
+    "Formant Choir Sub Heavy",
+    "Formant Choir Wide",
+    "Formant Choir Night Drive",
+    "Formant Choir Velvet",
+    "Formant Choir Driven",
+    "Formant Choir Frozen",
+    "Formant Choir Deep",
+    "Formant Choir Bloom",
+    "Formant Choir Dust",
+    "Formant Choir Expanse",
+    "Formant Choir Pulse",
+    "Formant Choir Grand",
+    "Deep Space Choir I",
+    "Deep Space Choir II",
+    "Deep Space Choir Slow Burn",
+    "Deep Space Choir Cathedral",
+    "Deep Space Choir Sub Heavy",
+    "Deep Space Choir Wide",
+    "Deep Space Choir Night Drive",
+    "Deep Space Choir Velvet",
+    "Deep Space Choir Driven",
+    "Deep Space Choir Frozen",
+    "Deep Space Choir Deep",
+    "Deep Space Choir Bloom",
+    "Deep Space Choir Dust",
+    "Deep Space Choir Expanse",
+    "Deep Space Choir Pulse",
+    "Deep Space Choir Grand",
+    "Glass Cathedral I",
+    "Glass Cathedral II",
+    "Glass Cathedral Slow Burn",
+    "Glass Cathedral Cathedral",
+    "Glass Cathedral Sub Heavy",
+    "Glass Cathedral Wide",
+    "Glass Cathedral Night Drive",
+    "Glass Cathedral Velvet",
+    "Glass Cathedral Driven",
+    "Glass Cathedral Frozen",
+    "Glass Cathedral Deep",
+    "Glass Cathedral Bloom",
+    "Glass Cathedral Dust",
+    "Glass Cathedral Expanse",
+    "Glass Cathedral Pulse",
+    "Glass Cathedral Grand",
+    "Chrome Dawn I",
+    "Chrome Dawn II",
+    "Chrome Dawn Slow Burn",
+    "Chrome Dawn Cathedral",
+    "Chrome Dawn Sub Heavy",
+    "Chrome Dawn Wide",
+    "Chrome Dawn Night Drive",
+    "Chrome Dawn Velvet",
+    "Chrome Dawn Driven",
+    "Chrome Dawn Frozen",
+    "Chrome Dawn Deep",
+    "Chrome Dawn Bloom",
+    "Chrome Dawn Dust",
+    "Chrome Dawn Expanse",
+    "Chrome Dawn Pulse",
+    "Chrome Dawn Grand",
+    "Midnight Poly I",
+    "Midnight Poly II",
+    "Midnight Poly Slow Burn",
+    "Midnight Poly Cathedral",
+    "Midnight Poly Sub Heavy",
+    "Midnight Poly Wide",
+    "Midnight Poly Night Drive",
+    "Midnight Poly Velvet",
+    "Midnight Poly Driven",
+    "Midnight Poly Frozen",
+    "Midnight Poly Deep",
+    "Midnight Poly Bloom",
+    "Midnight Poly Dust",
+    "Midnight Poly Expanse",
+    "Midnight Poly Pulse",
+    "Midnight Poly Grand",
+    "Event Horizon I",
+    "Event Horizon II",
+    "Event Horizon Slow Burn",
+    "Event Horizon Cathedral",
+    "Event Horizon Sub Heavy",
+    "Event Horizon Wide",
+    "Event Horizon Night Drive",
+    "Event Horizon Velvet",
+    "Event Horizon Driven",
+    "Event Horizon Frozen",
+    "Event Horizon Deep",
+    "Event Horizon Bloom",
+    "Event Horizon Dust",
+    "Event Horizon Expanse",
+    "Event Horizon Pulse",
+    "Event Horizon Grand",
+    "Houston Fog I",
+    "Houston Fog II",
+    "Houston Fog Slow Burn",
+    "Houston Fog Cathedral",
+    "Houston Fog Sub Heavy",
+    "Houston Fog Wide",
+    "Houston Fog Night Drive",
+    "Houston Fog Velvet",
+    "Houston Fog Driven",
+    "Houston Fog Frozen",
+    "Houston Fog Deep",
+    "Houston Fog Bloom",
+    "Houston Fog Dust",
+    "Houston Fog Expanse",
+    "Houston Fog Pulse",
+    "Houston Fog Grand",
+    "Minor Smoke I",
+    "Minor Smoke II",
+    "Minor Smoke Slow Burn",
+    "Minor Smoke Cathedral",
+    "Minor Smoke Sub Heavy",
+    "Minor Smoke Wide",
+    "Minor Smoke Night Drive",
+    "Minor Smoke Velvet",
+    "Minor Smoke Driven",
+    "Minor Smoke Frozen",
+    "Minor Smoke Deep",
+    "Minor Smoke Bloom",
+    "Minor Smoke Dust",
+    "Minor Smoke Expanse",
+    "Minor Smoke Pulse",
+    "Minor Smoke Grand",
+    "Memphis Rain I",
+    "Memphis Rain II",
+    "Memphis Rain Slow Burn",
+    "Memphis Rain Cathedral",
+    "Memphis Rain Sub Heavy",
+    "Memphis Rain Wide",
+    "Memphis Rain Night Drive",
+    "Memphis Rain Velvet",
+    "Memphis Rain Driven",
+    "Memphis Rain Frozen",
+    "Memphis Rain Deep",
+    "Memphis Rain Bloom",
+    "Memphis Rain Dust",
+    "Memphis Rain Expanse",
+    "Memphis Rain Pulse",
+    "Memphis Rain Grand",
+    "Delta Church I",
+    "Delta Church II",
+    "Delta Church Slow Burn",
+    "Delta Church Cathedral",
+    "Delta Church Sub Heavy",
+    "Delta Church Wide",
+    "Delta Church Night Drive",
+    "Delta Church Velvet",
+    "Delta Church Driven",
+    "Delta Church Frozen",
+    "Delta Church Deep",
+    "Delta Church Bloom",
+    "Delta Church Dust",
+    "Delta Church Expanse",
+    "Delta Church Pulse",
+    "Delta Church Grand"
+   ]
+  },
+  {
+   "key": "category",
+   "name": "Category",
+   "default": 0,
+   "options": [
+    "Analog",
+    "String Machine",
+    "Ambient",
+    "Choir",
+    "Glass",
+    "Dark",
+    "Trap",
+    "Dirty South"
+   ]
+  },
+  {
+   "key": "preset_prev",
+   "name": "Preset Prev",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "preset_next",
+   "name": "Preset Next",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "ab",
+   "name": "A/B",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "display": "int"
+  },
+  {
+   "key": "preset_name",
+   "name": "Preset Name",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "preset_cat",
+   "name": "Preset Category",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "preset_meta",
+   "name": "Preset Meta",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "pool_line",
+   "name": "Pool Line",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "cat_header",
+   "name": "Category Header",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "pool_status",
+   "name": "Pool Status",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_1",
+   "name": "Row 1",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_2",
+   "name": "Row 2",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_3",
+   "name": "Row 3",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_4",
+   "name": "Row 4",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_5",
+   "name": "Row 5",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_6",
+   "name": "Row 6",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_7",
+   "name": "Row 7",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_8",
+   "name": "Row 8",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_1_on",
+   "name": "Row 1 On",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_2_on",
+   "name": "Row 2 On",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_3_on",
+   "name": "Row 3 On",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_4_on",
+   "name": "Row 4 On",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_5_on",
+   "name": "Row 5 On",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_6_on",
+   "name": "Row 6 On",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_7_on",
+   "name": "Row 7 On",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "row_8_on",
+   "name": "Row 8 On",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "cutoff",
+   "name": "Cutoff",
+   "default": 1400.0,
+   "min": 60.0,
+   "max": 12000.0
+  },
+  {
+   "key": "resonance",
+   "name": "Resonance",
+   "default": 0.34,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "filter_env",
+   "name": "Filter Env",
+   "default": 0.3,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "attack",
+   "name": "Attack",
+   "default": 2.4,
+   "min": 0.01,
+   "max": 10.0
+  },
+  {
+   "key": "decay",
+   "name": "Decay",
+   "default": 1.2,
+   "min": 0.05,
+   "max": 8.0
+  },
+  {
+   "key": "sustain",
+   "name": "Sustain",
+   "default": 0.82,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "release",
+   "name": "Release",
+   "default": 4.0,
+   "min": 0.1,
+   "max": 12.0
+  },
+  {
+   "key": "detune",
+   "name": "Detune",
+   "default": 16.0,
+   "min": -50.0,
+   "max": 50.0
+  },
+  {
+   "key": "ensemble_mix",
+   "name": "Ensemble Mix",
+   "default": 0.35,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "ensemble_rate",
+   "name": "Ensemble Rate",
+   "default": 0.19,
+   "min": 0.02,
+   "max": 2.0
+  },
+  {
+   "key": "lfo_rate",
+   "name": "LFO Rate",
+   "default": 0.06,
+   "min": 0.01,
+   "max": 5.0
+  },
+  {
+   "key": "lfo_filter",
+   "name": "LFO Filter",
+   "default": 0.38,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "lfo_pan",
+   "name": "LFO Pan",
+   "default": 0.26,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "vel_bright",
+   "name": "Vel Bright",
+   "default": 0.35,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "key_track",
+   "name": "Key Track",
+   "default": 0.45,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "glide",
+   "name": "Glide",
+   "default": 180,
+   "min": 0.0,
+   "max": 600.0
+  },
+  {
+   "key": "tone",
+   "name": "Tone",
+   "default": 0.55,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "chorus_mix",
+   "name": "Chorus Mix",
+   "default": 0.35,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "chorus_rate",
+   "name": "Chorus Rate",
+   "default": 0.19,
+   "min": 0.02,
+   "max": 2.0
+  },
+  {
+   "key": "mod2_mix",
+   "name": "Phaser Mix",
+   "default": 0.3,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "mod2_rate",
+   "name": "Phaser Rate",
+   "default": 0.4,
+   "min": 0.02,
+   "max": 4.0
+  },
+  {
+   "key": "delay_fb",
+   "name": "Delay Feedback",
+   "default": 0.42,
+   "min": 0.0,
+   "max": 0.9
+  },
+  {
+   "key": "delay_mix",
+   "name": "Delay Mix",
+   "default": 0.2,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "reverb_size",
+   "name": "Reverb Size",
+   "default": 0.64,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "reverb_decay",
+   "name": "Reverb Decay",
+   "default": 5.2,
+   "min": 0.3,
+   "max": 12.0
+  },
+  {
+   "key": "reverb_mix",
+   "name": "Reverb Mix",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "shimmer",
+   "name": "Shimmer",
+   "default": 0.12,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "width",
+   "name": "Width",
+   "default": 0.7,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "mono_below",
+   "name": "Mono Below",
+   "default": 120,
+   "min": 0.0,
+   "max": 400.0
+  },
+  {
+   "key": "drive",
+   "name": "Drive",
+   "default": 0.5455,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "sub_level",
+   "name": "Sub Level",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "output_db",
+   "name": "Output",
+   "default": -6.0,
+   "min": -24.0,
+   "max": 12.0
+  },
+  {
+   "key": "layer_mix",
+   "name": "Layer Mix",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "delay_time",
+   "name": "Delay Time",
+   "default": 3,
+   "options": [
+    "1/8",
+    "3/16",
+    "1/4",
+    "3/8",
+    "1/2",
+    "3/4",
+    "1/1"
+   ]
+  },
+  {
+   "key": "macro_bright",
+   "name": "Bright",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "macro_shape",
+   "name": "Shape",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "macro_time",
+   "name": "Time",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "macro_drift",
+   "name": "Drift",
+   "default": 0.5,
+   "min": 0.0,
+   "max": 1.0
+  },
+  {
+   "key": "movement",
+   "name": "Movement",
+   "default": 2,
+   "options": [
+    "Slow Swell",
+    "Sub Pulse",
+    "Wide Ensemble"
+   ]
+  },
+  {
+   "key": "power",
+   "name": "Power",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "display": "int"
+  },
+  {
+   "key": "macro_bright_text",
+   "name": "Bright Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "macro_shape_text",
+   "name": "Shape Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "macro_time_text",
+   "name": "Time Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "macro_drift_text",
+   "name": "Drift Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "chorus_mix_text",
+   "name": "Chorus Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "mod2_mix_text",
+   "name": "Phaser Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "delay_mix_text",
+   "name": "Delay Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "reverb_mix_text",
+   "name": "Reverb Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "cutoff_cap",
+   "name": "Cutoff Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "resonance_cap",
+   "name": "Resonance Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "filter_env_cap",
+   "name": "Filter Env Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "attack_cap",
+   "name": "Attack Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "decay_cap",
+   "name": "Decay Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "sustain_cap",
+   "name": "Sustain Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "release_cap",
+   "name": "Release Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "detune_cap",
+   "name": "Detune Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "ensemble_rate_cap",
+   "name": "Ensemble Rate Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "lfo_rate_cap",
+   "name": "LFO Rate Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "lfo_filter_cap",
+   "name": "LFO Filter Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "lfo_pan_cap",
+   "name": "LFO Pan Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "vel_bright_cap",
+   "name": "Vel Bright Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "key_track_cap",
+   "name": "Key Track Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "glide_cap",
+   "name": "Glide Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "tone_cap",
+   "name": "Tone Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "chorus_mix_cap",
+   "name": "Chorus Mix Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "chorus_rate_cap",
+   "name": "Chorus Rate Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "mod2_mix_cap",
+   "name": "Phaser Mix Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "mod2_rate_cap",
+   "name": "Phaser Rate Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "delay_time_cap",
+   "name": "delay_time Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "delay_fb_cap",
+   "name": "Delay Feedback Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "delay_mix_cap",
+   "name": "Delay Mix Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "reverb_size_cap",
+   "name": "Reverb Size Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "reverb_decay_cap",
+   "name": "Reverb Decay Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "reverb_mix_cap",
+   "name": "Reverb Mix Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "shimmer_cap",
+   "name": "Shimmer Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "width_cap",
+   "name": "Width Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "mono_below_cap",
+   "name": "Mono Below Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "drive_cap",
+   "name": "Drive Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "output_db_cap",
+   "name": "Output Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "layer_mix_cap",
+   "name": "Layer Mix Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "volume_cap",
+   "name": "Volume Caption",
+   "default": 0,
+   "display": "string"
+  }
+ ]
+}

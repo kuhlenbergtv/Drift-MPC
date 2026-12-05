@@ -1,0 +1,17 @@
+[package]
+name = "drift-engine"
+version = "0.1.0"
+edition = "2021"
+description = "DRIFT (AC3 Technologies) behind the Open MPC engine contract: the vendored sampler-core plus the DRIFT plugin layer (256 categorized pad presets over AC3's own engine-rendered pool, macro + tone/filter/envelope performance controls, chorus/phaser/delay/reverb+shimmer FX, authored layer blend), exposed through a small C ABI"
+license = "LicenseRef-Proprietary"
+
+[lib]
+name = "drift_engine"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+nih_plug = { workspace = true }
+sampler-core = { path = "../vendor/sampler-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+libc = { workspace = true }
