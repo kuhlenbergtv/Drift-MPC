@@ -1,3 +1,5 @@
+![DRIFT — face](vst/art/bg_main.png)
+
 # DRIFT — AC3 Technologies
 
 A pad instrument for the Akai MPC (Live III / Live II, Gen 1
