@@ -1,4 +1,4 @@
-![DRIFT — face](vst/art/bg_main.png)
+![DRIFT — face](docs/face.png)
 
 # DRIFT — AC3 Technologies
 
