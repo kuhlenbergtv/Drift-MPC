@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build driver for the DRIFT MPC Live III (Gen2) / Live II (Gen1) port.
+# Build driver for the Pad Magic MPC Live III (Gen2) / Live II (Gen1) port.
 #   ./build.sh test     Rust engine (host arch) + proof tests + tools/test_port.sh
 #   ./build.sh device   both ARM slices (manual gcc link, build_port.sh's
 #                       exact commands — docker is unavailable in this VM)
@@ -10,9 +10,10 @@ cd "$(dirname "$0")"
 export MPC_VST="${MPC_VST:-$HOME/workspace/open-mpc-restored/mpc-vst-plugins}"
 source ~/workspace/masterplan-clone/rust/env.sh
 export RUSTUP_TOOLCHAIN=stable
+export PYTHONPATH="$HOME/.local/lib/python3.12/site-packages${PYTHONPATH:+:$PYTHONPATH}"
 
 phase_art() {
-  python3 tools/make_art.py
+  python3 tools/make_pad_magic_art.py
 }
 
 phase_test() {
@@ -45,10 +46,10 @@ link_so64_zig() {
     $CFLAGS $CFLAGS_A64 -Ivst/build -I"$MPC_VST/wrapper" \
     vst/src/drift_engine.c "$MPC_VST/wrapper/vst2_wrap.c" \
     vst/native/libdrift_engine.a $LIBS -lpthread -ldl -lunwind -Wl,--no-undefined \
-    -o vst/build/aarch64/drift.so
-  "$HOME/workspace/tools-bin/zig/zig" objcopy --strip-all vst/build/aarch64/drift.so vst/build/aarch64/drift.so.stripped
-  mv vst/build/aarch64/drift.so.stripped vst/build/aarch64/drift.so
-  echo "glibc ceiling vst/build/aarch64: $(readelf -V vst/build/aarch64/drift.so | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+    -o vst/build/aarch64/padmagic.so
+  "$HOME/workspace/tools-bin/zig/zig" objcopy --strip-all vst/build/aarch64/padmagic.so vst/build/aarch64/padmagic.so.stripped
+  mv vst/build/aarch64/padmagic.so.stripped vst/build/aarch64/padmagic.so
+  echo "glibc ceiling vst/build/aarch64: $(readelf -V vst/build/aarch64/padmagic.so | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
 }
 
 phase_device64() {
@@ -67,10 +68,10 @@ link_so32_zig() {
     $CFLAGS $CFLAGS_ARM -Ivst/build -I"$MPC_VST/wrapper" \
     vst/src/drift_engine.c "$MPC_VST/wrapper/vst2_wrap.c" \
     vst/native/libdrift_engine.a $LIBS -lpthread -ldl -lunwind -Wl,--no-undefined \
-    -o vst/build/drift.so
-  "$HOME/workspace/tools-bin/zig/zig" objcopy --strip-all vst/build/drift.so vst/build/drift.so.stripped
-  mv vst/build/drift.so.stripped vst/build/drift.so
-  echo "glibc ceiling vst/build: $(readelf -V vst/build/drift.so | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+    -o vst/build/padmagic.so
+  "$HOME/workspace/tools-bin/zig/zig" objcopy --strip-all vst/build/padmagic.so vst/build/padmagic.so.stripped
+  mv vst/build/padmagic.so.stripped vst/build/padmagic.so
+  echo "glibc ceiling vst/build: $(readelf -V vst/build/padmagic.so | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
 }
 
 phase_device32() {
@@ -87,7 +88,7 @@ phase_package() {
   phase_art
   phase_device64
   phase_device32
-  local skin="vst/build/skin/AC3 Technologies - VST - DRIFT"
+  local skin="vst/build/skin/AC3 Technologies - VST - Pad Magic"
   cp vst/LICENSE.txt "$skin/LICENSE.txt"
   cp README.md MANUAL.md "$skin/"
   python3 - "$skin" <<'PYEOF'
@@ -99,28 +100,28 @@ assert im.size == (270, 110), f"browser thumbnail is {im.size}, want (270, 110)"
 print("browser thumbnail OK", im.size)
 PYEOF
   python3 "$MPC_VST/tools/release.py" \
-    --so vst/build/aarch64/drift.so \
+    --so vst/build/aarch64/padmagic.so \
     --skin "$skin" \
     --entry vst/build/pluginlist-entry.xml \
-    --version 1.0.0 \
+    --version 1.1.0 \
     --extra data:engine/data \
-    --repo kuhlenbergtv/Drift-MPC \
-    --license Proprietary \
-    --about "DRIFT (AC3 Technologies) - pad instrument for MPC: 256 categorized presets in 8 categories (Analog, String Machine, Ambient, Choir, Glass, Dark, Trap, Dirty South) over AC3's own engine-rendered pool of 16 instruments. Bright/Shape/Time/Drift macros, resonant filter with envelope tracking, ensemble, chorus, phaser, tempo delay, reverb with shimmer, authored layer blend and sub oscillator. Original AC3 DSP and sample pool throughout." \
+    --repo kuhlenbergtv/Pad-Magic-MPC \
+    --license Proprietary --user-data Presets --id drift --retire "AC3 Technologies - VST - DRIFT" \
+    --about "Pad Magic (AC3 Technologies) - pad instrument for MPC: 256 categorized presets in 8 categories (Analog, String Machine, Ambient, Choir, Glass, Dark, Trap, Dirty South) over AC3's own engine-rendered pool of 16 instruments. Bright/Shape/Time/Magic macros, resonant filter with envelope tracking, ensemble, chorus, phaser, tempo delay, reverb with shimmer, authored layer blend and sub oscillator. Original AC3 DSP and sample pool throughout." \
     -o dist
   local z64 z32
   z64="$(ls dist/*-mpc-aarch64.zip)"
   python3 "$MPC_VST/tools/folder_zip.py" "$z64" "${z64%-mpc-aarch64.zip}-folder.zip"
   python3 "$MPC_VST/tools/catalog_check.py" "$z64" || true
   python3 "$MPC_VST/tools/release.py" \
-    --so vst/build/drift.so \
+    --so vst/build/padmagic.so \
     --skin "$skin" \
     --entry vst/build/pluginlist-entry.xml \
-    --version 1.0.0 \
+    --version 1.1.0 \
     --extra data:engine/data \
-    --repo kuhlenbergtv/Drift-MPC \
-    --license Proprietary \
-    --about "DRIFT (AC3 Technologies) - pad instrument for MPC: 256 categorized presets in 8 categories (Analog, String Machine, Ambient, Choir, Glass, Dark, Trap, Dirty South) over AC3's own engine-rendered pool of 16 instruments. Bright/Shape/Time/Drift macros, resonant filter with envelope tracking, ensemble, chorus, phaser, tempo delay, reverb with shimmer, authored layer blend and sub oscillator. Original AC3 DSP and sample pool throughout." \
+    --repo kuhlenbergtv/Pad-Magic-MPC \
+    --license Proprietary --user-data Presets --id drift --retire "AC3 Technologies - VST - DRIFT" \
+    --about "Pad Magic (AC3 Technologies) - pad instrument for MPC: 256 categorized presets in 8 categories (Analog, String Machine, Ambient, Choir, Glass, Dark, Trap, Dirty South) over AC3's own engine-rendered pool of 16 instruments. Bright/Shape/Time/Magic macros, resonant filter with envelope tracking, ensemble, chorus, phaser, tempo delay, reverb with shimmer, authored layer blend and sub oscillator. Original AC3 DSP and sample pool throughout." \
     -o dist
   z32="$(ls dist/*-mpc-armv7.zip)"
   python3 "$MPC_VST/tools/folder_zip.py" "$z32" "${z32%-mpc-armv7.zip}-live2-folder.zip"

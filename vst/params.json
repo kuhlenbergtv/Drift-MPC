@@ -1,5 +1,5 @@
 {
- "name": "DRIFT",
+ "name": "Pad Magic",
  "params": [
   {
    "key": "preset",
@@ -262,7 +262,8 @@
     "Delta Church Expanse",
     "Delta Church Pulse",
     "Delta Church Grand"
-   ]
+   ],
+   "refresh_display": true
   },
   {
    "key": "category",
@@ -277,7 +278,8 @@
     "Dark",
     "Trap",
     "Dirty South"
-   ]
+   ],
+   "refresh_display": true
   },
   {
    "key": "preset_prev",
@@ -703,7 +705,7 @@
   },
   {
    "key": "macro_drift",
-   "name": "Drift",
+   "name": "Magic",
    "default": 0.5,
    "min": 0.0,
    "max": 1.0
@@ -746,7 +748,7 @@
   },
   {
    "key": "macro_drift_text",
-   "name": "Drift Value",
+   "name": "Magic Value",
    "default": 0,
    "display": "string"
   },
@@ -969,6 +971,399 @@
   {
    "key": "volume_cap",
    "name": "Volume Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "transpose",
+   "name": "Transpose",
+   "default": 0,
+   "min": -12,
+   "max": 12,
+   "display": "int",
+   "refresh_display": true
+  },
+  {
+   "key": "transpose_prev",
+   "name": "Transpose Prev",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "transpose_next",
+   "name": "Transpose Next",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "transpose_text",
+   "name": "Transpose Text",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "browser_page",
+   "name": "Browser Page",
+   "default": 0,
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "refresh_display": true
+  },
+  {
+   "key": "pool_sel",
+   "name": "Pool Selected",
+   "default": 1,
+   "options": [
+    "None",
+    "Obsidian",
+    "Velvet",
+    "Venetian",
+    "Granular",
+    "Houston",
+    "Delta"
+   ]
+  },
+  {
+   "key": "home_line",
+   "name": "Home Line",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "load_preset",
+   "name": "Load Preset",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_tap_0",
+   "name": "Category Tap 1",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_tap_1",
+   "name": "Category Tap 2",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_tap_2",
+   "name": "Category Tap 3",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_tap_3",
+   "name": "Category Tap 4",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_tap_4",
+   "name": "Category Tap 5",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_tap_5",
+   "name": "Category Tap 6",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_tap_6",
+   "name": "Category Tap 7",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_tap_7",
+   "name": "Category Tap 8",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "pool_tap_0",
+   "name": "Pool Tap 1",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "pool_tap_1",
+   "name": "Pool Tap 2",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "pool_tap_2",
+   "name": "Pool Tap 3",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "pool_tap_3",
+   "name": "Pool Tap 4",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "pool_tap_4",
+   "name": "Pool Tap 5",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "pool_tap_5",
+   "name": "Pool Tap 6",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "ensemble_mix_cap",
+   "name": "Ensemble Mix Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "sub_level_cap",
+   "name": "Sub Level Caption",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "cutoff_val",
+   "name": "cutoff Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "resonance_val",
+   "name": "resonance Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "filter_env_val",
+   "name": "filter_env Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "attack_val",
+   "name": "attack Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "decay_val",
+   "name": "decay Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "sustain_val",
+   "name": "sustain Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "release_val",
+   "name": "release Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "detune_val",
+   "name": "detune Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "ensemble_mix_val",
+   "name": "ensemble_mix Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "ensemble_rate_val",
+   "name": "ensemble_rate Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "lfo_rate_val",
+   "name": "lfo_rate Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "lfo_filter_val",
+   "name": "lfo_filter Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "lfo_pan_val",
+   "name": "lfo_pan Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "vel_bright_val",
+   "name": "vel_bright Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "key_track_val",
+   "name": "key_track Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "glide_val",
+   "name": "glide Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "tone_val",
+   "name": "tone Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "chorus_mix_val",
+   "name": "chorus_mix Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "chorus_rate_val",
+   "name": "chorus_rate Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "mod2_mix_val",
+   "name": "mod2_mix Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "mod2_rate_val",
+   "name": "mod2_rate Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "delay_fb_val",
+   "name": "delay_fb Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "delay_mix_val",
+   "name": "delay_mix Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "reverb_size_val",
+   "name": "reverb_size Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "reverb_decay_val",
+   "name": "reverb_decay Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "reverb_mix_val",
+   "name": "reverb_mix Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "shimmer_val",
+   "name": "shimmer Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "width_val",
+   "name": "width Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "mono_below_val",
+   "name": "mono_below Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "drive_val",
+   "name": "drive Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "sub_level_val",
+   "name": "sub_level Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "output_db_val",
+   "name": "output_db Value",
+   "default": 0,
+   "display": "string"
+  },
+  {
+   "key": "layer_mix_val",
+   "name": "layer_mix Value",
    "default": 0,
    "display": "string"
   }

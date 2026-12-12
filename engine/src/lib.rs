@@ -121,6 +121,8 @@ pub struct Drift {
     // library
     preset: usize,
     category: usize,
+    browser_page: usize,
+    transpose: i32,
     ab: usize,
     ab_slots: [Option<Sound>; 2],
     authored: Sound,
@@ -174,7 +176,7 @@ impl Drift {
                 shutdown: AtomicBool::new(false), alive: AtomicBool::new(false),
             }),
             load_rx: rx,
-            preset: 0, category: 0, ab: 0, ab_slots: [None, None],
+            preset: 0, category: 0, browser_page: 0, transpose: 0, ab: 0, ab_slots: [None, None],
             authored: Sound::from_program(&p0), power: true,
             snd: Sound::from_program(&p0),
             held: Vec::new(), note_map: Vec::new(), bend_cents: 0.0,
@@ -194,6 +196,8 @@ impl Drift {
     fn apply_program(&mut self, idx: usize) {
         let p = PROGRAMS[idx];
         self.preset = idx;
+        self.category = p.category;
+        self.browser_page = ((idx % 32) / 8).min(3);
         self.snd = Sound::from_program(&p);
         self.authored = self.snd;
         self.ab = 0;
@@ -265,12 +269,7 @@ impl Drift {
     fn cat_list(&self) -> Vec<usize> {
         (0..256).filter(|&i| PROGRAMS[i].category == self.category).collect()
     }
-    fn window_start(&self) -> usize {
-        let f = self.cat_list();
-        if f.len() <= 8 { return 0; }
-        let pos = f.iter().position(|&i| i == self.preset).unwrap_or(0);
-        if f.contains(&self.preset) { pos.saturating_sub(3).min(f.len() - 8) } else { 0 }
-    }
+    fn window_start(&self) -> usize { self.browser_page.min(3) * 8 }
     fn row_text(&self, n: usize) -> String {
         let f = self.cat_list();
         let idx = self.window_start() + n - 1;
@@ -302,14 +301,17 @@ impl Drift {
                 let glide = held_same == 1
                     && self.frame_pos.saturating_sub(self.last_on_frame) > 1323
                     && self.snd.glide >= 5.0;
+                let played_i = d1 as i32 + self.transpose;
+                if !(0..=127).contains(&played_i) { return; }
+                let played = played_i as u8;
                 self.held.push((chan, d1));
                 self.note_map.retain(|&(c, r, _)| !(c == chan && r == d1));
-                self.note_map.push((chan, d1, d1));
-                self.last_note = d1;
+                self.note_map.push((chan, d1, played));
+                self.last_note = played;
                 self.last_vel = d2 as f32 / 127.0;
                 self.last_on_frame = self.frame_pos;
                 self.env_t = 0.0;
-                let on = NoteEvent::NoteOn { timing: 0, voice_id: None, channel: chan, note: d1, velocity: d2 as f32 / 127.0 };
+                let on = NoteEvent::NoteOn { timing: 0, voice_id: None, channel: chan, note: played, velocity: d2 as f32 / 127.0 };
                 self.q.push((0, QEv { ev: on, glide }));
             }
             0x80 | 0x90 => {
@@ -597,7 +599,7 @@ impl Drift {
             "sustain" => pct(s.sustain),
             "release" => secs(s.release),
             "detune" => format!("{:+}¢", s.detune.round() as i32),
-            "ensemble_rate" => rate(s.ensemble_rate),
+            "ensemble_rate" => rate(s.ensemble_rate), "ensemble_mix" => pct(s.ensemble_mix), "sub_level" => pct(s.sub_level),
             "lfo_rate" => rate(s.lfo_rate),
             "lfo_filter" => pct(s.lfo_filter),
             "lfo_pan" => pct(s.lfo_pan),
@@ -629,7 +631,7 @@ impl Drift {
         Some(match key {
             "cutoff" => "CUTOFF", "resonance" => "RESONANCE", "filter_env" => "FILTER ENV",
             "attack" => "ATTACK", "decay" => "DECAY", "sustain" => "SUSTAIN",
-            "release" => "RELEASE", "detune" => "DETUNE", "ensemble_rate" => "ENSEMBLE",
+            "release" => "RELEASE", "detune" => "DETUNE", "ensemble_rate" => "ENS RATE", "ensemble_mix" => "ENS MIX", "sub_level" => "SUB LEVEL",
             "lfo_rate" => "LFO RATE", "lfo_filter" => "LFO→FILTER", "lfo_pan" => "LFO→PAN",
             "vel_bright" => "VEL→BRIGHT", "key_track" => "KEY TRACK", "glide" => "GLIDE",
             "tone" => "TONE", "chorus_mix" => "CHORUS MIX", "chorus_rate" => "CHORUS RATE",
@@ -648,7 +650,23 @@ impl Drift {
             match k {
                 "preset_prev" => { let n = (self.preset as i32 - 1).rem_euclid(256) as usize; self.apply_program(n); return; }
                 "preset_next" => { let n = (self.preset as i32 + 1).rem_euclid(256) as usize; self.apply_program(n); return; }
-                _ => {}
+                "transpose_prev" => { self.transpose = (self.transpose - 1).clamp(-12, 12); return; }
+                "transpose_next" => { self.transpose = (self.transpose + 1).clamp(-12, 12); return; }
+                "load_preset" => { let n = self.preset; self.apply_program(n); return; }
+                _ => {
+                    if let Some(r) = k.strip_prefix("cat_tap_") {
+                        if let Ok(n) = r.parse::<usize>() { if n < 8 { self.apply_program(n * 32); } }
+                        return;
+                    }
+                    if let Some(r) = k.strip_prefix("pool_tap_") {
+                        // Home tiles: Obsidian, Velvet, Venetian, Granular, Houston, Delta
+                        const POOLS: [usize; 6] = [0, 1, 2, 4, 12, 15];
+                        if let Ok(n) = r.parse::<usize>() {
+                            if n < 6 { if let Some(i) = PROGRAMS.iter().position(|p| p.instrument == POOLS[n]) { self.apply_program(i); } }
+                        }
+                        return;
+                    }
+                }
             }
         }
         // Whole-state arms first (they call methods / touch several
@@ -658,7 +676,15 @@ impl Drift {
             return;
         }
         if k == "category" {
-            if let Ok(n) = v.parse::<usize>() { self.category = n.min(7); }
+            if let Ok(n) = v.parse::<usize>() { let n=n.min(7); if n != self.category { self.apply_program(n*32); } }
+            return;
+        }
+        if k == "browser_page" {
+            if let Ok(n) = v.parse::<usize>() { self.browser_page = n.min(3); }
+            return;
+        }
+        if k == "transpose" {
+            if let Ok(n) = v.parse::<i32>() { self.transpose = n.clamp(-12, 12); }
             return;
         }
         if k == "ab" {
@@ -737,6 +763,12 @@ impl Drift {
         let out = match k {
             "preset" => format!("{}", m.preset),
             "category" => format!("{}", m.category),
+            "browser_page" => format!("{}", m.browser_page),
+            "transpose" => format!("{}", m.transpose),
+            "transpose_text" => if m.transpose > 0 { format!("+{}", m.transpose) } else { format!("{}", m.transpose) },
+            "pool_sel" => { const POOLS: [usize; 6] = [0,1,2,4,12,15]; format!("{}", POOLS.iter().position(|&x| x==PROGRAMS[m.preset].instrument).map(|i| i+1).unwrap_or(0)) }
+            "detail_line" => format!("{} presets", 32),
+            "home_line" => format!("{}  \u{00b7}  {}", PROGRAMS[m.preset].name, CATEGORIES[PROGRAMS[m.preset].category]),
             "ab" => format!("{}", m.ab),
             "power" => format!("{}", m.power as i32),
             "movement" => format!("{}", s.movement),
@@ -806,7 +838,8 @@ impl Drift {
             "reverb_mix_text" => pct(s.reverb_mix),
             "volume_cap" => format!("VOLUME  ·  {}", db(s.output_db)),
             _ => {
-                if k.ends_with("_prev") || k.ends_with("_next") { return Some("0".to_string()); }
+                if k.ends_with("_prev") || k.ends_with("_next") || k=="load_preset" || k.starts_with("cat_tap_") || k.starts_with("pool_tap_") { return Some("0".to_string()); }
+                if let Some(base) = k.strip_suffix("_val") { if let Some(v)=m.val_text(base) { return Some(v); } }
                 if let Some(base) = k.strip_suffix("_cap") {
                     if let (Some(lab), Some(val)) = (Self::cap_label(base), m.val_text(base)) {
                         return Some(format!("{}  ·  {}", lab, val));

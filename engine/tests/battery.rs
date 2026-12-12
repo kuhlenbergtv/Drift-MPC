@@ -227,3 +227,17 @@ fn every_param_answers() {
         assert!(m.get_param_str(k).is_some(), "param {k} has no get_param answer");
     }
 }
+
+#[test]
+fn pad_magic_transpose_and_taps() {
+    let mut m=fresh(); set(&mut m,"transpose","12"); assert_eq!(get(&m,"transpose"),"12");
+    set(&mut m,"preset","40"); wait_bank(&mut m); assert_eq!(get(&m,"transpose"),"12","preset-safe");
+    assert_eq!(get(&m,"category"),"1"); assert_eq!(get(&m,"browser_page"),"1");
+    set(&mut m,"cat_tap_6","1"); assert_eq!(get(&m,"preset"),"192");
+    set(&mut m,"browser_page","2"); assert_eq!(get(&m,"row_1"),"Minor Smoke I");
+    set(&mut m,"pool_tap_5","1"); assert_eq!(get(&m,"preset_name"),"Delta Church I");
+    // transposed note sounds and releases via raw note-off
+    wait_bank(&mut m); note_on(&mut m,48,110); let a=render(&mut m,1.5); assert!(rms(&a)>0.003);
+    note_off(&mut m,48); let _=render(&mut m,0.2);
+    set(&mut m,"transpose_prev","1"); assert_eq!(get(&m,"transpose"),"11");
+}

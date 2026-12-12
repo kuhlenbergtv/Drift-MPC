@@ -1,36 +1,31 @@
-# DRIFT — Manual
+# Pad Magic — Manual
 
-**DRIFT** is a pad instrument for MPC. 256 presets, 8 categories,
+**Pad Magic** is a pad instrument for MPC. 256 presets, 8 categories,
 one pool of AC3's own rendered pads.
 
 ## Pages
 
-- **MAIN** — the performance page. Four macros (BRIGHT, SHAPE,
-  TIME, DRIFT), the four mix FX (CHORUS, PHASER, DELAY, REVERB),
-  WIDTH / LAYER MIX / VOLUME, preset stepping, and MOVEMENT
-  (Slow Swell · Sub Pulse · Wide Ensemble).
-- **TONE** — filter (CUTOFF, RESONANCE, FILTER ENV), amp envelope
-  (ATTACK, DECAY, SUSTAIN, RELEASE), DETUNE, ENSEMBLE rate, the
-  LFO (RATE, →FILTER, →PAN), VEL→BRIGHT, KEY TRACK, GLIDE, TONE.
-- **FX** — chorus, phaser (MOD 2), tempo delay (DELAY TIME is in
-  note values and follows the song tempo), reverb with SHIMMER,
-  WIDTH, MONO BELOW (keeps the low end mono), DRIVE, OUTPUT and
-  the POWER switch.
-- **BROWSER** — pick a category on the left, tap a preset on the
-  right. The header stepper and the MAIN page's PREV / NEXT step
-  through the whole library.
+- **HOME** — category circles and sound-bank tiles load real presets.
+  Brightness, Shape, Time and Magic macros sit with Chorus, Phaser,
+  Delay, Reverb and Master.
+- **BROWSER** — category tabs, four page tabs per category, eight
+  presets per page, and Load Preset. No scroll slider.
+- **TONE** — filter, amp envelope, detune, ensemble, LFO,
+  velocity brightness, key tracking, glide, layer mix and sub level.
+- **FX** — chorus, phaser, drive, tempo delay in note values,
+  reverb with shimmer, width, mono-below, master, movement and power.
 
 ## Notes
 
-- Macros are neutral at centre (50): BRIGHT scales cutoff and
-  filter envelope ×0.4–×2.2, TIME scales attack and release
-  ×0.3–×2.5, SHAPE pushes detune and ensemble depth, DRIFT pushes
-  the LFO and ensemble motion.
-- LAYER MIX is the preset's authored blend: the same pad detuned
-  and darkened underneath itself. At 0 the pad is a single voice.
-- GLIDE crossfades between recordings on legato strikes (one note
-  held, the next struck cleanly after it). Chords never glide.
-- The A/B button keeps two sound states per preset so you can
-  compare a tweak against the authored sound.
-- Q-Links follow the face, left to right, top to bottom, on every
-  page.
+- Transpose (-12..+12 semitones) is top-right on every page and stays
+  put across preset changes.
+- Macros are neutral at centre: Brightness scales cutoff and filter
+  envelope, Time scales attack and release, Shape pushes detune and
+  ensemble depth, Magic pushes LFO and ensemble motion.
+- Layer Mix is the preset's authored blend: the same pad detuned and
+  darkened underneath itself.
+- Glide crossfades between recordings on legato strikes. Chords never glide.
+- A/B keeps two sound states per preset.
+- Q-Links follow the face. Tone uses two Q-Link banks; FX power is touch-only because its 16 Q-Links carry the knobs, delay time and movement.
+- One sample bank is decoded asynchronously at a time, bounding bank
+  memory. Per-voice cold-storage streaming is not claimed.
