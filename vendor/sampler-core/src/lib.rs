@@ -349,6 +349,7 @@ struct Voice {
     // by Engine::set_pitch_offset_cents. Ported from the Lester-line
     // core, which carried the feature the AS-line core dropped.
     po_cents: f64,
+    po_cache_cents: f64, po_cache_mult: f64,
 }
 
 pub struct Engine {
@@ -424,8 +425,8 @@ impl Engine {
     /// A.C.3. BASS: override the amp envelope's attack and/or release
     /// time (milliseconds). Pass `None` for either to keep the default.
     pub fn set_env_override(&mut self, attack_ms: Option<f32>, release_ms: Option<f32>) {
-        self.env_attack_ms = attack_ms.map(|v| v.clamp(0.1, 4000.0));
-        self.env_release_ms = release_ms.map(|v| v.clamp(1.0, 8000.0));
+        self.env_attack_ms = attack_ms.map(|v| v.clamp(0.1, 12000.0));
+        self.env_release_ms = release_ms.map(|v| v.clamp(1.0, 16000.0));
     }
     /// A.C.3. BASS: body-shape envelope for subsequently spawned main
     /// voices: env *= sustain + (1-sustain)*exp(-age/tau). tau <= 0
@@ -573,7 +574,7 @@ impl Engine {
             glide_base: note, xf_out_left: 0, xf_out_total: 0,
             shape_tau: self.shape_tau, shape_sustain: self.shape_sustain, age: 0,
             wow_phase, fl_phase, wow_rate: pm.wow_rate_hz as f64, wow_depth: pm.wow_depth_cents,
-            fl_rate: pm.flutter_rate_hz as f64, fl_depth: pm.flutter_depth_cents, mod_amount: 0.0, po_cents: self.pitch_offset_cents as f64 });
+            fl_rate: pm.flutter_rate_hz as f64, fl_depth: pm.flutter_depth_cents, mod_amount: 0.0, po_cents: self.pitch_offset_cents as f64, po_cache_cents: f64::NAN, po_cache_mult: 1.0 });
     }
 
     /// A.C.3. BASS legato glide decision for a fresh note-on. Returns
@@ -629,7 +630,7 @@ impl Engine {
             fade_from: 1.0, pedal_held: false, seq: self.seq_counter,
             po_anim_from: 0.0, po_anim_to: 0.0, po_anim_cur: 0.0, po_anim_left: 0, po_anim_total: 0,
             glide_base: note, xf_out_left: 0, xf_out_total: 0, shape_tau: 0.0, shape_sustain: 0.0, age: 0,
-            wow_phase: 0.0, fl_phase: 0.0, wow_rate: 0.0, wow_depth: 0.0, fl_rate: 0.0, fl_depth: 0.0, mod_amount: 0.0, po_cents: self.pitch_offset_cents as f64 });
+            wow_phase: 0.0, fl_phase: 0.0, wow_rate: 0.0, wow_depth: 0.0, fl_rate: 0.0, fl_depth: 0.0, mod_amount: 0.0, po_cents: self.pitch_offset_cents as f64, po_cache_cents: f64::NAN, po_cache_mult: 1.0 });
     }
 
     fn maybe_fire_noise(&mut self, channel: u8, note: u8, vel127: u8) {
@@ -695,7 +696,7 @@ impl Engine {
                                 fade_left: 0, fade_total: 1, fade_from: 1.0, pedal_held: false, seq: self.seq_counter,
                                 po_anim_from: 0.0, po_anim_to: 0.0, po_anim_cur: 0.0, po_anim_left: 0, po_anim_total: 0,
                                 glide_base: note, xf_out_left: 0, xf_out_total: 0, shape_tau: 0.0, shape_sustain: 0.0, age: 0,
-                                wow_phase: 0.0, fl_phase: 0.0, wow_rate: 0.0, wow_depth: 0.0, fl_rate: 0.0, fl_depth: 0.0, mod_amount: 0.0, po_cents: 0.0 });
+                                wow_phase: 0.0, fl_phase: 0.0, wow_rate: 0.0, wow_depth: 0.0, fl_rate: 0.0, fl_depth: 0.0, mod_amount: 0.0, po_cents: 0.0, po_cache_cents: f64::NAN, po_cache_mult: 1.0 });
                         }
                     }
                 }
@@ -860,7 +861,8 @@ impl Engine {
         }
         let po = v.po_cents + v.po_anim_cur;
         if po != 0.0 {
-            step *= 2f64.powf(po / 1200.0);
+            if po != v.po_cache_cents { v.po_cache_cents = po; v.po_cache_mult = 2f64.powf(po / 1200.0); }
+            step *= v.po_cache_mult;
         }
         if v.mod_amount > 0.0 && (v.wow_depth != 0.0 || v.fl_depth != 0.0) {
             let cents = v.mod_amount as f64
@@ -890,7 +892,7 @@ impl Engine {
             if v.kind == VoiceKind::Main { v.mod_amount = amount; }
             let s = Self::render_voice_sample(v, host_rate); out[0] += s[0]; out[1] += s[1];
         }
-        self.voices.retain(|v| !Self::voice_finished(v));
+        if self.voices.iter().any(|v| Self::voice_finished(v)) { self.voices.retain(|v| !Self::voice_finished(v)); }
         out
     }
 

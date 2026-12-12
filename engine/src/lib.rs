@@ -17,7 +17,7 @@
 mod fx;
 mod programs;
 
-use fx::{drive_shape, FxChain};
+use fx::{drive_apply, drive_coeffs, FxChain};
 use nih_plug::prelude::NoteEvent;
 use programs::{Program, BANKS, CATEGORIES, CAT_INSTRUMENTS, PROGRAMS};
 use sampler_core::{CoreParams, Engine, Instrument};
@@ -266,24 +266,18 @@ impl Drift {
 
     // ------------------------------------------------------------ browser
     /// Preset indices of the browser category, in library order.
-    fn cat_list(&self) -> Vec<usize> {
-        (0..256).filter(|&i| PROGRAMS[i].category == self.category).collect()
+    fn cat_nth(&self, idx: usize) -> Option<usize> {
+        (0..256).filter(|&i| PROGRAMS[i].category == self.category).nth(idx)
     }
     fn window_start(&self) -> usize { self.browser_page.min(3) * 8 }
     fn row_text(&self, n: usize) -> String {
-        let f = self.cat_list();
-        let idx = self.window_start() + n - 1;
-        if idx < f.len() { PROGRAMS[f[idx]].name.to_string() } else { String::new() }
+        match self.cat_nth(self.window_start() + n - 1) { Some(i) => PROGRAMS[i].name.to_string(), None => String::new() }
     }
     fn row_on(&self, n: usize) -> String {
-        let f = self.cat_list();
-        let idx = self.window_start() + n - 1;
-        if idx < f.len() && f[idx] == self.preset { "1".to_string() } else { "0".to_string() }
+        if self.cat_nth(self.window_start() + n - 1) == Some(self.preset) { "1".to_string() } else { "0".to_string() }
     }
     fn activate_row(&mut self, n: usize) {
-        let f = self.cat_list();
-        let idx = self.window_start() + n - 1;
-        if idx < f.len() { let p = f[idx]; self.apply_program(p); }
+        if let Some(p) = self.cat_nth(self.window_start() + n - 1) { self.apply_program(p); }
     }
 
     // ------------------------------------------------------------ midi
@@ -304,7 +298,7 @@ impl Drift {
                 let played_i = d1 as i32 + self.transpose;
                 if !(0..=127).contains(&played_i) { return; }
                 let played = played_i as u8;
-                self.held.push((chan, d1));
+                if !self.held.contains(&(chan, d1)) { self.held.push((chan, d1)); }
                 self.note_map.retain(|&(c, r, _)| !(c == chan && r == d1));
                 self.note_map.push((chan, d1, played));
                 self.last_note = played;
@@ -368,7 +362,8 @@ impl Drift {
     pub fn render_block(&mut self, frames: usize) -> Vec<[f32; 2]> {
         self.poll_loads();
         let s = self.snd;
-        for buf in self.scratch.iter_mut() { buf.resize(frames, 0.0); for v in buf.iter_mut() { *v = 0.0; } }
+        for buf in self.scratch.iter_mut() { buf.resize(frames, 0.0); }
+        if s.layer_mix <= 0.001 { for buf in self.scratch[2..].iter_mut() { buf.fill(0.0); } }
 
         // ---- macro-effective values
         let bf = bright_factor(s.macro_bright);
@@ -477,11 +472,13 @@ impl Drift {
         let k_atk = 1.0 - (-1.0 / ((eff_attack * 0.5 + 0.01) * HOST_RATE)).exp();
         let k_rel = 1.0 - (-1.0 / ((eff_release * 0.5 + 0.01) * HOST_RATE)).exp();
         let layer_gain = s.layer_mix * 0.8;
+        let layer_a = FxChain::layer_coeff(cutoff * 0.55);
+        let drive_c = drive_coeffs(s.drive);
         let mut out = Vec::with_capacity(frames);
         for i in 0..frames {
             // layer blend: same instrument, detuned, darkened one-pole
-            let lay_l = self.fx.layer_tick(self.scratch[2][i], 0, cutoff * 0.55);
-            let lay_r = self.fx.layer_tick(self.scratch[3][i], 1, cutoff * 0.55);
+            let lay_l = self.fx.layer_tick_a(self.scratch[2][i], 0, layer_a);
+            let lay_r = self.fx.layer_tick_a(self.scratch[3][i], 1, layer_a);
             let mut l = self.scratch[0][i] + lay_l * layer_gain;
             let mut r = self.scratch[1][i] + lay_r * layer_gain;
             // sub oscillator
@@ -500,8 +497,8 @@ impl Drift {
                 l += sub; r += sub;
             }
             // drive + ladder + dc
-            l = drive_shape(l, s.drive);
-            r = drive_shape(r, s.drive);
+            l = drive_apply(l, drive_c);
+            r = drive_apply(r, drive_c);
             l = self.fx.ladder.tick(l, 0);
             r = self.fx.ladder.tick(r, 1);
             l = self.fx.dc_block(l, 0);
@@ -654,7 +651,7 @@ impl Drift {
                 "transpose_next" => { self.transpose = (self.transpose + 1).clamp(-12, 12); return; }
                 "load_preset" => { let n = self.preset; self.apply_program(n); return; }
                 _ => {
-                    if let Some(r) = k.strip_prefix("cat_tap_") {
+                    if let Some(r) = k.strip_prefix("cat_tap_").or_else(|| k.strip_prefix("cat_circle_")) {
                         if let Ok(n) = r.parse::<usize>() { if n < 8 { self.apply_program(n * 32); } }
                         return;
                     }
@@ -838,7 +835,7 @@ impl Drift {
             "reverb_mix_text" => pct(s.reverb_mix),
             "volume_cap" => format!("VOLUME  ·  {}", db(s.output_db)),
             _ => {
-                if k.ends_with("_prev") || k.ends_with("_next") || k=="load_preset" || k.starts_with("cat_tap_") || k.starts_with("pool_tap_") { return Some("0".to_string()); }
+                if k.ends_with("_prev") || k.ends_with("_next") || k=="load_preset" || k.starts_with("cat_tap_") || k.starts_with("cat_circle_") || k.starts_with("pool_tap_") { return Some("0".to_string()); }
                 if let Some(base) = k.strip_suffix("_val") { if let Some(v)=m.val_text(base) { return Some(v); } }
                 if let Some(base) = k.strip_suffix("_cap") {
                     if let (Some(lab), Some(val)) = (Self::cap_label(base), m.val_text(base)) {

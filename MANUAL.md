@@ -26,6 +26,6 @@ one pool of AC3's own rendered pads.
   darkened underneath itself.
 - Glide crossfades between recordings on legato strikes. Chords never glide.
 - A/B keeps two sound states per preset.
-- Q-Links follow the face. Tone uses two Q-Link banks; FX power is touch-only because its 16 Q-Links carry the knobs, delay time and movement.
+- Q-Links follow the face in reading order. Tone and FX each use two Q-Link banks, so power is Q-Linked too.
 - One sample bank is decoded asynchronously at a time, bounding bank
   memory. Per-voice cold-storage streaming is not claimed.

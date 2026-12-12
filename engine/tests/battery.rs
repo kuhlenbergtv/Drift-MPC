@@ -46,6 +46,7 @@ fn wait_bank(m: &mut Drift) {
     for _ in 0..4000 {
         if get(m, "pool_status") == "2" { return; }
         m.render_block(512);
+        std::thread::sleep(std::time::Duration::from_millis(10));
     }
     panic!("bank never seated, pool_status={}", get(m, "pool_status"));
 }
@@ -168,6 +169,7 @@ fn controls_bite_per_category() {
     set(&mut m, "preset", "0");
     wait_bank(&mut m);
     set(&mut m, "power", "0");
+    let _ = render(&mut m, 0.2); // let the click-free power ramp finish
     chord(&mut m);
     let a = render(&mut m, 1.0);
     chord_off(&mut m);
@@ -240,4 +242,85 @@ fn pad_magic_transpose_and_taps() {
     wait_bank(&mut m); note_on(&mut m,48,110); let a=render(&mut m,1.5); assert!(rms(&a)>0.003);
     note_off(&mut m,48); let _=render(&mut m,0.2);
     set(&mut m,"transpose_prev","1"); assert_eq!(get(&m,"transpose"),"11");
+}
+
+#[test]
+fn audit_buttons_knobs_and_envelope_range() {
+    let mut m = fresh();
+    // Every Home circle, sidebar category and pool tile acts.
+    for i in 0..8 {
+        set(&mut m, &format!("cat_circle_{i}"), "1");
+        assert_eq!(get(&m, "preset"), (i * 32).to_string(), "circle {i}");
+        assert_eq!(get(&m, "category"), i.to_string());
+        set(&mut m, &format!("cat_tap_{}", 7 - i), "1");
+        assert_eq!(get(&m, "category"), (7 - i).to_string(), "sidebar {}", 7 - i);
+    }
+    for (i, name) in ["Obsidian Stack I","Velvet Analog I","Venetian Strings I","Granular Haze I","Houston Fog I","Delta Church I"].iter().enumerate() {
+        set(&mut m, &format!("pool_tap_{i}"), "1");
+        assert_eq!(get(&m, "preset_name"), *name, "pool {i}");
+    }
+    // Browser pages/rows, steppers, clamps, enums and Load.
+    set(&mut m, "preset", "0");
+    for _ in 0..300 { if get(&m,"pool_status")=="2" { break; } std::thread::sleep(std::time::Duration::from_millis(100)); m.render_block(512); }
+    wait_bank(&mut m);
+    for page in 0..4 {
+        set(&mut m, "browser_page", &page.to_string());
+        for row in 1..=8 {
+            assert!(!get(&m, &format!("row_{row}")).is_empty());
+            set(&mut m, &format!("row_{row}"), "1");
+            assert_eq!(get(&m, "preset"), (page * 8 + row - 1).to_string());
+            set(&mut m, "browser_page", &page.to_string());
+        }
+    }
+    set(&mut m, "preset", "255"); set(&mut m, "preset_next", "1"); assert_eq!(get(&m, "preset"), "0");
+    set(&mut m, "preset_prev", "1"); assert_eq!(get(&m, "preset"), "255");
+    set(&mut m, "preset", "0"); wait_bank(&mut m);
+    set(&mut m, "transpose", "12"); set(&mut m, "transpose_next", "1"); assert_eq!(get(&m, "transpose"), "12");
+    set(&mut m, "transpose", "-12"); set(&mut m, "transpose_prev", "1"); assert_eq!(get(&m, "transpose"), "-12");
+    set(&mut m, "transpose", "0");
+    for i in 0..7 { set(&mut m, "delay_time", &i.to_string()); assert_eq!(get(&m, "delay_time"), i.to_string()); }
+    for i in 0..3 { set(&mut m, "movement", &i.to_string()); assert_eq!(get(&m, "movement"), i.to_string()); }
+    let authored = get(&m, "cutoff"); set(&mut m, "cutoff", "500");
+    set(&mut m, "load_preset", "1"); assert_eq!(get(&m, "cutoff"), authored);
+    // Momentary zero must not act.
+    set(&mut m, "cat_circle_6", "0"); assert_eq!(get(&m, "preset"), "0");
+
+    // Knobs not directly probed by the category battery, plus Sub Pulse.
+    let probes: &[(&str,&str,&str,&[(&str,&str)],bool)] = &[
+        ("filter_env","0","1",&[("cutoff","500"),("decay","2")],false),
+        ("decay","0.05","8",&[("sustain","0.2")],false),
+        ("sustain","0.1","1",&[("decay","0.3")],false),
+        ("lfo_rate","0.01","5",&[("lfo_filter","1"),("lfo_pan","1"),("macro_drift","1")],false),
+        ("vel_bright","0","1",&[("cutoff","500")],false),
+        ("key_track","0","1",&[("cutoff","2000")],false),
+        ("chorus_rate","0.02","2",&[("chorus_mix","1")],false),
+        ("mod2_rate","0.02","4",&[("mod2_mix","1")],false),
+        ("reverb_size","0","1",&[("reverb_mix","1"),("reverb_decay","8")],true),
+        ("mono_below","0","400",&[("width","1")],false),
+        ("movement","0","1",&[("sub_level","1")],false),
+        ("attack","4","10",&[],false),
+    ];
+    for (key, va, vb, extra, tail) in probes {
+        let side = |m: &mut Drift, val: &str| -> Vec<[f32;2]> {
+            set(m, "preset", "0"); wait_bank(m);
+            set(m, "attack", "0.01"); set(m, "release", "0.1");
+            for (k,v) in *extra { set(m,k,v); }
+            set(m, key, val);
+            chord(m);
+            let a = if *tail { let _=render(m,0.6); chord_off(m); render(m,2.0) }
+                    else { let a=render(m,1.8); chord_off(m); a };
+            set(m, "release", "0.1"); let _=render(m,0.4); a
+        };
+        let a=side(&mut m,va); let b=side(&mut m,vb);
+        let d=diff_ratio(&a,&b);
+        assert!(d>0.02, "audit control {key} {va} vs {vb} ratio {d:.4}");
+        println!("audit control {key}: {d:.4}");
+    }
+    // Release travel above the old 8 s core clamp must bite.
+    let tail = |m:&mut Drift, val:&str| {
+        set(m,"preset","0"); wait_bank(m); set(m,"attack","0.01"); set(m,"reverb_mix","0"); set(m,"delay_mix","0"); set(m,"sub_level","0"); set(m,"release",val);
+        chord(m); let _=render(m,0.5); chord_off(m); let a=render(m,3.0); set(m,"release","0.1"); let _=render(m,0.4); a
+    };
+    let a=tail(&mut m,"8"); let b=tail(&mut m,"12");
+    assert!(diff_ratio(&a,&b)>0.02, "release 8 vs 12 ratio {}", diff_ratio(&a,&b));
 }

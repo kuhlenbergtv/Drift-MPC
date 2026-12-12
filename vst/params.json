@@ -1366,6 +1366,70 @@
    "name": "layer_mix Value",
    "default": 0,
    "display": "string"
+  },
+  {
+   "key": "cat_circle_0",
+   "name": "Category Circle 1",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_circle_1",
+   "name": "Category Circle 2",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_circle_2",
+   "name": "Category Circle 3",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_circle_3",
+   "name": "Category Circle 4",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_circle_4",
+   "name": "Category Circle 5",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_circle_5",
+   "name": "Category Circle 6",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_circle_6",
+   "name": "Category Circle 7",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
+  },
+  {
+   "key": "cat_circle_7",
+   "name": "Category Circle 8",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "momentary": true
   }
  ]
 }

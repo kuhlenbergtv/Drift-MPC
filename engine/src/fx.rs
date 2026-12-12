@@ -84,12 +84,16 @@ impl Biquad {
 
 // ---------------------------------------------------------------- drive
 /// Soft-clip drive (the family's tanh shape at fixed mid character).
-#[inline]
-pub fn drive_shape(x: f32, amount: f32) -> f32 {
-    if amount <= 0.001 { return x; }
+#[derive(Clone, Copy)]
+pub struct DriveCoeffs { d: f32, denom: f32, gain: f32 }
+pub fn drive_coeffs(amount: f32) -> Option<DriveCoeffs> {
+    if amount <= 0.001 { return None; }
     let d = 1.0 + amount * 22.0;
-    let soft = (d * x).tanh() / (d * 0.762).tanh().max(0.2);
-    soft * (1.0 / (1.0 + amount * 0.35))
+    Some(DriveCoeffs { d, denom: (d * 0.762).tanh().max(0.2), gain: 1.0 / (1.0 + amount * 0.35) })
+}
+#[inline]
+pub fn drive_apply(x: f32, c: Option<DriveCoeffs>) -> f32 {
+    match c { None => x, Some(c) => ((c.d * x).tanh() / c.denom) * c.gain }
 }
 
 // ---------------------------------------------------------------- modulated delay (ensemble / chorus)
@@ -280,12 +284,14 @@ impl Reverb {
         // comb feedback for ~decay_s T60 at the mean comb length
         let fb = (1.0 - 0.42 / (1.0 + decay_s.max(0.1) * 0.9)).clamp(0.35, 0.96);
         let inp = [l + shim_l * shim_amt * 0.5, r + shim_r * shim_amt * 0.5];
+        let mut comb_idx = [0usize; 8]; let mut ap_idx = [0usize; 4];
+        for i in 0..8 { comb_idx[i] = self.comb_idx[i] % self.comb_len[i]; }
+        for i in 0..4 { ap_idx[i] = self.ap_idx[i] % self.ap_len[i]; }
         let mut wet = [0.0f32; 2];
         for ch in 0..2 {
             let mut acc = 0.0f32;
             for i in 0..8 {
-                let len = self.comb_len[i];
-                let idx = self.comb_idx[i] % len;
+                let idx = comb_idx[i];
                 let buf = &mut self.comb_buf[ch][i];
                 let y = buf[idx];
                 // damped feedback: one-pole low-pass in the loop
@@ -295,8 +301,7 @@ impl Reverb {
             }
             wet[ch] = acc * 0.16;
             for i in 0..4 {
-                let len = self.ap_len[i];
-                let idx = self.ap_idx[i] % len;
+                let idx = ap_idx[i];
                 let buf = &mut self.ap_buf[ch][i];
                 let y = buf[idx];
                 buf[idx] = wet[ch] + y * 0.5;
@@ -322,7 +327,7 @@ pub struct FxChain {
     pub reverb: Reverb,
     pub shimmer: [OctaveUp; 2],
     side_lp: [f32; 2],
-    dc: [f32; 2],
+    dc: [f32; 2], dc_a: f32, mono_hz_cache: f32, mono_a: f32,
 }
 
 impl FxChain {
@@ -339,7 +344,7 @@ impl FxChain {
             reverb: Reverb::new(),
             shimmer: [OctaveUp::new(), OctaveUp::new()],
             side_lp: [0.0; 2],
-            dc: [0.0; 2],
+            dc: [0.0; 2], dc_a: 1.0 - (-2.0 * std::f32::consts::PI * 8.0 / SR).exp(), mono_hz_cache: f32::NAN, mono_a: 0.0,
         }
     }
     pub fn set_tone(&mut self, tone: f32) {
@@ -352,8 +357,9 @@ impl FxChain {
     }
     /// One-pole low-pass for the layer blend (sits darker than the main).
     #[inline]
-    pub fn layer_tick(&mut self, x: f32, ch: usize, hz: f32) -> f32 {
-        let a = 1.0 - (-2.0 * std::f32::consts::PI * hz.clamp(100.0, 12000.0) / SR).exp();
+    pub fn layer_coeff(hz: f32) -> f32 { 1.0 - (-2.0 * std::f32::consts::PI * hz.clamp(100.0, 12000.0) / SR).exp() }
+    #[inline]
+    pub fn layer_tick_a(&mut self, x: f32, ch: usize, a: f32) -> f32 {
         self.layer_lp[ch] += a * (x - self.layer_lp[ch]);
         self.layer_lp[ch]
     }
@@ -363,7 +369,8 @@ impl FxChain {
         let mid = (l + r) * 0.5;
         let mut side = (l - r) * 0.5 * width;
         if mono_hz > 1.0 {
-            let a = 1.0 - (-2.0 * std::f32::consts::PI * mono_hz / SR).exp();
+            if mono_hz != self.mono_hz_cache { self.mono_hz_cache = mono_hz; self.mono_a = 1.0 - (-2.0 * std::f32::consts::PI * mono_hz / SR).exp(); }
+            let a = self.mono_a;
             self.side_lp[0] += a * (side - self.side_lp[0]);
             side -= self.side_lp[0];
         }
@@ -371,8 +378,7 @@ impl FxChain {
     }
     #[inline]
     pub fn dc_block(&mut self, x: f32, ch: usize) -> f32 {
-        let a = 1.0 - (-2.0 * std::f32::consts::PI * 8.0 / SR).exp();
-        self.dc[ch] += a * (x - self.dc[ch]);
+        self.dc[ch] += self.dc_a * (x - self.dc[ch]);
         x - self.dc[ch]
     }
 }
